@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wine-predictor-deployment
+  labels:
+    app: wine-predictor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wine-predictor
+  template:
+    metadata:
+      labels:
+        app: wine-predictor
+    spec:
+      containers:
+      - name: wine-predictor-container
+        image: wine-predictor:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
